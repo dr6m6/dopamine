@@ -28,6 +28,7 @@ const railWidth = 5
 const globalActionCount = 3
 
 var muted = lipgloss.NewStyle().Foreground(lipgloss.Color("245"))
+var moleculeStyle = lipgloss.NewStyle().Foreground(lipgloss.Color("231"))
 var bright = lipgloss.NewStyle().Bold(true)
 var selected = lipgloss.NewStyle().Reverse(true)
 
@@ -503,7 +504,7 @@ func (m Model) dashboard(width int) string {
 	}
 	if m.height >= max(22, 21+len(usage)) {
 		for _, line := range strings.Split(Molecule, "\n") {
-			lines = append(lines, muted.Render("  "+line))
+			lines = append(lines, moleculeStyle.Render("  "+line))
 		}
 		lines = append(lines, "")
 	}
