@@ -55,6 +55,27 @@ func TestDashboardNavigationAndActionDispatch(t *testing.T) {
 	}
 }
 
+func TestDashboardAlignsWorkspaceStatusWithNotifications(t *testing.T) {
+	m := dashboardFixture()
+	m.status = "workspace opened · dopamine"
+	for _, size := range [][2]int{{46, 16}, {80, 24}} {
+		m.width, m.height = size[0], size[1]
+		view := ansi.Strip(m.View().Content)
+		notifications, status := -1, -1
+		for _, line := range strings.Split(view, "\n") {
+			if before, _, ok := strings.Cut(line, "notifications:"); ok {
+				notifications = ansi.StringWidth(before)
+			}
+			if before, _, ok := strings.Cut(line, m.status); ok {
+				status = ansi.StringWidth(before)
+			}
+		}
+		if status < 0 || status != notifications {
+			t.Fatalf("status column %d, notifications column %d at %v:\n%s", status, notifications, size, view)
+		}
+	}
+}
+
 func TestViewKeepsActionsAndNumberedRailInsideTerminal(t *testing.T) {
 	for _, size := range [][2]int{{120, 40}, {80, 24}, {46, 16}, {15, 5}, {0, 0}} {
 		m := dashboardFixture()

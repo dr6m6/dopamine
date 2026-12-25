@@ -561,7 +561,7 @@ func (m Model) dashboard(width int) string {
 	}
 	lines = append(lines, "", prefix+"notifications: "+notifications)
 	if status != "" {
-		lines = append(lines, "", status)
+		lines = append(lines, "", "  "+status)
 	}
 	for len(lines)+len(usage) < m.height {
 		lines = append(lines, "")
