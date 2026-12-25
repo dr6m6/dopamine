@@ -19,13 +19,10 @@ import (
 	"github.com/dr6m6/dopamine/internal/workspace"
 )
 
-const Molecule = `⢀⡀      ⣀⠤⡢⢄⡀      ⢀⡠⠔⠤⣀      ⢀⡀
- ⠈⠑⠢⢄⠤⠒⠉  ⠈⠑⠪⢕⡢⢄⡠⠔⠊⠁    ⠉⠒⠤⡠⠔⠊⠁
-    ⢸⢰        ⠈ ⡇
-    ⢸⢸          ⡇
-    ⢸⠸        ⢀ ⡇
- ⢀⡠⠔⠊⠒⠤⣀  ⢀⡠⠔⣊⠥⠒⠁
-⠈⠁      ⠉⠒⠥⠒⠉`
+const Molecule = `⠺⠦⣀ ⢀⡠⠔⠤⣀ ⢀⡠⠔⠤⣀ ⢀⡠⠾⠂
+   ⢹⠁    ⢹⠁    ⠉⠁
+  ⢀⡸⣀   ⢀⡸
+⠺⠊⠁  ⠉⠒⠊⠁`
 
 const railWidth = 5
 const globalActionCount = 3
